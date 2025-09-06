@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile 👤</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>👤 Your Profile</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="habits.html">Habits</a>
+      <a href="progress.html">Progress</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="challenges.html">Challenges</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="profile-box">
+    <img id="avatar" src="https://i.pravatar.cc/150" alt="User Avatar">
+    <h2 id="username">Eco Warrior</h2>
+    <p><strong>Total XP:</strong> <span id="profile-xp">0</span></p>
+    <p><strong>Level:</strong> <span id="profile-level">Eco Beginner 🌱</span></p>
+    <h3>🏅 Badges</h3>
+    <ul id="badge-list"></ul>
+
+    <h3>⚙️ Update Profile</h3>
+    <input type="text" id="name-input" placeholder="Enter your name">
+    <button id="save-name">Save Name</button>
+
+
+    <h3>🔄 Restart</h3>
+    <button id="restart-btn" class="danger">Restart Progress</button>
+
+  </main>
+
+  <footer>
+    <p>🌍 Eco Habit Tracker – Make every habit count!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

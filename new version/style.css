@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f5fff5;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: #2c662d;
+  padding: 15px;
+  color: white;
+}
+header nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+header nav a:hover {
+  text-decoration: underline;
+}
+
+.progress-container {
+  width: 80%;
+  margin: 20px auto;
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #34a853;
+  transition: 0.4s;
+}
+
+table {
+  width: 80%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+table th {
+  background: #34a853;
+  color: white;
+}
+.challenge-item {
+  display: flex;
+  justify-content: space-between;
+  background: #f0fff0;
+  padding: 12px;
+  margin: 10px auto;
+  border-radius: 10px;
+  width: 80%;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+.challenge-item span {
+  font-weight: bold;
+  color: #2c662d;
+}
+.challenge-completed {
+  text-decoration: line-through;
+  color: gray;
+}
+.profile-box {
+  background: #fff;
+  padding: 25px;
+  margin: 30px auto;
+  border-radius: 20px;
+  max-width: 400px;
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+  text-align: center;
+}
+.profile-box img {
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+#badge-list {
+  list-style: none;
+  padding: 0;
+}
+#badge-list li {
+  background: #e6ffe6;
+  margin: 5px;
+  padding: 8px;
+  border-radius: 8px;
+  display: inline-block;
+}
+button.danger {
+  background: #e63946;
+  margin-top: 15px;
+}
+button.danger:hover {
+  background: #c1121f;
+}

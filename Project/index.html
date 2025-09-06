@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Quiz Game 🌱</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #e6ffe6;
+      padding: 20px;
+    }
+    .quiz-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      max-width: 500px;
+      margin: auto;
+    }
+    .question { font-size: 18px; margin-bottom: 15px; }
+    .option {
+      display: block;
+      background: #d9f7d9;
+      padding: 10px;
+      margin: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: #a5e6a5; }
+    .score { font-weight: bold; margin-top: 15px; }
+    .badge { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🌍 Eco Quiz Game</h1>
+  <div class="quiz-box">
+    <p class="question" id="question">Loading...</p>
+    <div id="options"></div>
+    <p class="score">Score: <span id="score">0</span></p>
+    <p id="badge"></p>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which of these is renewable energy?",
+        options: ["Coal", "Solar", "Petrol", "Diesel"],
+        answer: "Solar"
+      },
+      {
+        question: "What should you do with plastic bottles?",
+        options: ["Burn them", "Recycle them", "Throw in river", "Bury underground"],
+        answer: "Recycle them"
+      },
+      {
+        question: "Which gas causes global warming?",
+        options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Helium"],
+        answer: "Carbon Dioxide"
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const scoreEl = document.getElementById("score");
+    const badgeEl = document.getElementById("badge");
+
+    function loadQuestion() {
+      if (currentQ < quizData.length) {
+        let q = quizData[currentQ];
+        questionEl.innerText = q.question;
+        optionsEl.innerHTML = "";
+        q.options.forEach(option => {
+          const btn = document.createElement("button");
+          btn.innerText = option;
+          btn.classList.add("option");
+          btn.onclick = () => checkAnswer(option);
+          optionsEl.appendChild(btn);
+        });
+      } else {
+        questionEl.innerText = "🎉 Game Over!";
+        optionsEl.innerHTML = "";
+        if (score >= 2) {
+          badgeEl.innerText = "🏅 You earned Eco Warrior Badge!";
+        } else {
+          badgeEl.innerText = "🌱 Keep learning to become Eco Warrior!";
+        }
+      }
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[currentQ].answer) {
+        score++;
+        scoreEl.innerText = score;
+      }
+      currentQ++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
